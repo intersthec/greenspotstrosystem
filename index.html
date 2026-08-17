@@ -2,39 +2,50 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
   <title>Greenspot</title>
-  
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://lh5.googleusercontent.com/d/10hqzw9L3bVju3BbusuupqRFekCdmMxXF">
-  
+
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
-    
+
     html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh; /* รองรับ Dynamic Viewport Height สำหรับเบราว์เซอร์มือถือ */
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .iframe-container {
       width: 100%;
       height: 100%;
       overflow: hidden;
+      -webkit-overflow-scrolling: touch; /* รองรับการลื่นไหลของ Touch บน iOS */
     }
-    
+
     iframe {
       width: 100%;
       height: 100%;
-      border: none;
+      border: 0;
       display: block;
     }
   </style>
 </head>
 <body>
-
-  <iframe 
-    src="https://script.google.com/macros/s/AKfycby4ZbjXHmwGgnaeAEI7BH0khbyNBJjMzIPujpgbaDP61yz9CrfeBJ8prXmVI7ZDa31F/exec" 
-    allowfullscreen>
-  </iframe>
-
+  <div class="iframe-container">
+    <iframe 
+      src="https://script.google.com/macros/s/AKfycby4ZbjXHmwGgnaeAEI7BH0khbyNBJjMzIPujpgbaDP61yz9CrfeBJ8prXmVI7ZDa31F/exec" 
+      allowfullscreen
+      allow="geolocation; microphone; camera; clipboard-write;"
+      loading="eager">
+    </iframe>
+  </div>
 </body>
 </html>
